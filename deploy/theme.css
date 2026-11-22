@@ -1,0 +1,16 @@
+:root {
+  --bg: #071921;
+  --panel: #0d2833;
+  --line: #28505c;
+  --ink: #e4f6f6;
+  --muted: #a1bfc6;
+  --accent: #7de5dd;
+}
+body {
+  background:
+    repeating-radial-gradient(ellipse at 96% -38%, transparent 0 24px, #6de3df13 26px, transparent 28px 44px),
+    linear-gradient(156deg, #123a46, var(--bg) 44%);
+}
+.masthead, details { background: #091b24de; }
+.hero h1 { color: #e2fffd; }
+.panel { border-left: 3px solid var(--accent); }

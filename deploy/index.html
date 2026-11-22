@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ниже уреза · Гидроархив</title>
+  <link rel="stylesheet" href="/ui.css">
+  <link rel="stylesheet" href="/theme.css">
+  <script defer src="/ui.js"></script>
+  <script defer src="/panel.js"></script>
+</head>
+<body data-game="undertow">
+  <header class="masthead"><div class="shell">
+    <span class="station">ГИДРОАРХИВ / СЕВЕРНАЯ КОСА</span><span class="mode">СЪЁМКА ДНА</span>
+  </div></header>
+  <main class="shell">
+    <div class="hero">
+      <div><h1>Ниже уреза</h1>
+      <p>В ночь перед затоплением архив выслал две редакции промера. Абсолютные показания уцелели только на одно деление. Восстановите ленты всех буёв и сдайте контрольную сумму.</p></div>
+      <button class="primary" id="new-case" type="button">Открыть дело</button>
+    </div>
+    <details open>
+      <summary>Памятка архивариуса</summary>
+      <p>Один номер буя имеет редакции <code>en</code> и <code>fr</code>. Укажите нужную через <code>Accept-Language</code>. <code>HEAD</code> возвращает её <code>ETag</code>. Паспорт связи добавляется к ответу <code>304</code>, когда в <code>If-None-Match</code> указан только этот точный тег.</p>
+      <p><code>Link</code> указывает соседний буй. <code>X-Undertow-Fragments</code> хранит две пары включительных байтовых координат для текущей редакции. Склейте их в порядке заголовка. Для чтения части используйте <code>Range: bytes=…</code> и текущий <code>ETag</code> как <code>If-Range</code>. Прочитайте паспорт и фрагменты обеих редакций каждого найденного буя.</p>
+      <p>Одна лента содержит 13 ячеек по 8 байтов. Паспорт предписывает повернуть ленту соседнего буя на <code>X-Undertow-Shift</code> ячеек влево, затем побайтно применить XOR с обоими склеенными фрагментами. Получится лента текущего буя. В деле 17 буёв. Нумерация ячеек с нуля.</p>
+      <p>Для отчёта отсортируйте двенадцатизначные номера как строки, склейте 17 восстановленных лент и подайте <code>SHA-256</code> сырых байтов в нижнем hex.</p>
+    </details>
+    <div id="workspace" hidden>
+      <div class="ticket"><span class="label">Номер дела</span><code id="case-number"></code></div>
+      <section class="panel">
+        <h2>Полевой талон</h2>
+        <dl class="data">
+          <dt>Первый буй</dt><dd><a id="entry" rel="noreferrer"></a></dd>
+          <dt>Опорный буй</dt><dd id="reference-record"></dd>
+          <dt>Опорная ячейка</dt><dd id="reference-lane"></dd>
+          <dt>8 байтов опоры</dt><dd id="reference-value"></dd>
+        </dl>
+      </section>
+      <section class="panel">
+        <h2>Сдать промер</h2>
+        <form id="submission">
+          <label for="answer">Контрольная сумма</label>
+          <textarea id="answer" maxlength="64" spellcheck="false" required></textarea>
+          <button>Проверить</button>
+        </form>
+      </section>
+    </div>
+    <output id="result" aria-live="polite"></output>
+  </main>
+</body>
+</html>
